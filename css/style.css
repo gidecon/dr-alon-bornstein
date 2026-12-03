@@ -407,3 +407,27 @@ body.a11y-readable{--serif:var(--sans)}
   .pillar{grid-template-columns:54px 1fr}
   .pillar .num{font-size:36px}
 }
+
+/* ============ language switch + English (LTR) ============ */
+.lang{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.55);backdrop-filter:blur(6px);font-size:14.5px;font-weight:500;text-decoration:none;white-space:nowrap;transition:border-color .3s,background .3s}
+.lang:hover{border-color:var(--bronze);background:#fff}
+.lang svg{width:17px;height:17px;color:var(--bronze-3);flex:none}
+[dir=ltr] .nav a::after{transform-origin:left}
+[dir=ltr] .scroll-cue{transform:translateX(-50%)}
+[dir=ltr] .a11y-btn,[dir=ltr] .a11y-panel{right:auto;left:22px}
+[dir=ltr] .mnav{clip-path:circle(0 at calc(100% - 40px) 40px)}
+[dir=ltr] .menu-open .mnav{clip-path:circle(150% at calc(100% - 40px) 40px)}
+html[lang=en] .eyebrow,html[lang=en] .t-media .tag,html[lang=en] .price-row span{text-transform:uppercase}
+html[lang=en] .eyebrow{font-size:12px;letter-spacing:.2em}
+html[lang=en] .brand-t span{text-transform:uppercase;font-size:11px;letter-spacing:.18em}
+@media(max-width:860px){
+  [dir=ltr] .a11y-btn,[dir=ltr] .a11y-panel{right:auto;left:14px}
+  .lang{height:40px;padding:0 12px;font-size:14px}
+}
+@media(max-width:400px){
+  .lang svg{display:none}
+  .brand{gap:10px}.brand .mono{width:40px;height:40px;font-size:17px}
+  .brand-t b{font-size:18px}
+}
+.nav a,.brand-t b{white-space:nowrap}
+@media(max-width:1360px){.nav{gap:24px}.hdr-cta .btn-ghost{display:none}}
